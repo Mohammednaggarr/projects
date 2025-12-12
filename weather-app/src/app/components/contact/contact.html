@@ -1,0 +1,82 @@
+<div class="page-content">
+  <div class="container">
+    <h1 class="page-title text-center">Contact Us</h1>
+    
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="content-card">
+          <h3 class="text-center mb-4">Get in Touch</h3>
+          
+          <form (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" 
+                     class="form-control" 
+                     id="name" 
+                     [(ngModel)]="contactForm.name"
+                     name="name"
+                     placeholder="Your name"
+                     style="background-color: #1e202b; color: white; border: 1px solid #009ad8;">
+            </div>
+            
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" 
+                     class="form-control" 
+                     id="email" 
+                     [(ngModel)]="contactForm.email"
+                     name="email"
+                     placeholder="your.email@example.com"
+                     style="background-color: #1e202b; color: white; border: 1px solid #009ad8;">
+            </div>
+            
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control" 
+                        id="message" 
+                        rows="5" 
+                        [(ngModel)]="contactForm.message"
+                        name="message"
+                        placeholder="Your message..."
+                        style="background-color: #1e202b; color: white; border: 1px solid #009ad8;"></textarea>
+            </div>
+            
+            <div class="text-center">
+              <button type="submit" class="btn btn-primary px-5" style="background-color: #009ad8; border: none;">
+                Send Message
+              </button>
+            </div>
+
+            <div *ngIf="submitted" class="alert alert-success mt-3" role="alert">
+              <i class="fa-solid fa-check-circle"></i> Thank you! Your message has been sent.
+            </div>
+          </form>
+        </div>
+
+        <div class="row mt-4">
+          <div class="col-md-4">
+            <div class="content-card text-center" style="min-height: 160px; display: flex; flex-direction: column; justify-content: center;">
+              <i class="fa-solid fa-location-dot fa-2x mb-2" style="color: #009ad8;"></i>
+              <h5>Address</h5>
+              <p class="mb-0">123 Weather St., Cairo, Egypt</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="content-card text-center" style="min-height: 160px; display: flex; flex-direction: column; justify-content: center;">
+              <i class="fa-solid fa-phone fa-2x mb-2" style="color: #009ad8;"></i>
+              <h5>Phone</h5>
+              <p class="mb-0">+20 123 456 7890</p>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="content-card text-center" style="min-height: 160px; display: flex; flex-direction: column; justify-content: center;">
+              <i class="fa-solid fa-envelope fa-2x mb-2" style="color: #009ad8;"></i>
+              <h5>Email</h5>
+              <p class="mb-0">info&#64;weather.com</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

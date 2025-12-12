@@ -1,0 +1,17 @@
+<div class="page-content">
+  <div class="container">
+    <h1 class="page-title text-center">Weather Photos</h1>
+    
+    <div class="row">
+      <div class="col-md-4 mb-4" *ngFor="let photo of photos">
+        <div class="content-card">
+          <div class="photo-image-container mb-3">
+            <img [src]="photo.image" [alt]="photo.title" class="photo-image">
+          </div>
+          <h3 class="h5">{{ photo.title }}</h3>
+          <p class="mb-0">{{ photo.description }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

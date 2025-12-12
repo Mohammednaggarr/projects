@@ -1,0 +1,68 @@
+<div class="hero">
+  <div class="position-relative w-75 m-auto mt-5">
+    <input type="text" 
+           class="form-control tabindex=-1 border-0 rounded-5 ps-3 pe-5" 
+           [(ngModel)]="searchCity" 
+           (input)="onSearchInput()"
+           placeholder="Find your location..." 
+           aria-label="Location">
+    <button class="btn rounded-5 position-absolute top-50 end-0 translate-middle-y me-1" 
+            type="button" 
+            (click)="searchWeather()">Find</button>
+  </div>
+
+  <div class="weather-table container w-75 mt-5">
+    <div class="row">
+      <!-- Today's Weather -->
+      <div class="col-4 p-0 light">
+        <div class="container header d-flex justify-content-between p-1">
+          <div class="day">{{ weatherData[0]?.day }}</div>
+          <div class="date">{{ weatherData[0]?.date }}</div>
+        </div>
+        <div class="content">
+          <h5 class="country ps-4 pt-4">{{ cityName }}</h5>
+          <p class="avg-temp today-font text-light ps-4 mb-0">{{ weatherData[0]?.avgTemp }}°C</p>
+          <p class="icon ps-3 mb-0">
+            <img *ngIf="weatherData[0]?.icon" [src]="weatherData[0]?.icon" alt="Weather icon">
+          </p>
+          <p class="weather ps-4">{{ weatherData[0]?.condition }}</p>
+          <div class="d-flex">
+            <p class="p-2"><span><i class="fa-solid fa-umbrella p-1"></i></span>20%</p>
+            <p class="p-2"><span><i class="fa-solid fa-wind p-1"></i></span>18km/h</p>
+            <p class="p-2"><span><i class="fa-regular fa-compass p-1"></i></span>East</p>
+          </div>
+        </div>                   
+      </div>
+
+      <!-- Day 2 -->
+      <div class="col-4 p-0 dark text-center">
+        <div class="container header text-center p-1">
+          <div class="day">{{ weatherData[1]?.day }}</div>
+        </div>         
+        <div class="content mt-5">
+          <div class="icon">
+            <img *ngIf="weatherData[1]?.icon" [src]="weatherData[1]?.icon" alt="Weather icon">
+          </div>
+          <div class="max-temp text-light fs-2">{{ weatherData[1]?.maxTemp }}°C</div>
+          <div class="min-temp">{{ weatherData[1]?.minTemp }}°C</div>
+          <div class="weather mt-2">{{ weatherData[1]?.condition }}</div>
+        </div>          
+      </div>
+
+      <!-- Day 3 -->
+      <div class="col-4 p-0 light text-center">
+        <div class="container header text-center p-1">
+          <div class="day">{{ weatherData[2]?.day }}</div>
+        </div>
+        <div class="content mt-5">
+          <div class="icon">
+            <img *ngIf="weatherData[2]?.icon" [src]="weatherData[2]?.icon" alt="Weather icon">
+          </div>
+          <div class="max-temp text-light fs-2">{{ weatherData[2]?.maxTemp }}°C</div>
+          <div class="min-temp">{{ weatherData[2]?.minTemp }}°C</div>
+          <div class="weather mt-2">{{ weatherData[2]?.condition }}</div>
+        </div>     
+      </div>                               
+    </div>
+  </div>
+</div>
